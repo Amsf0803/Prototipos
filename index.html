@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es" style="scroll-behavior: smooth;">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torniquete Automatizado | LIA</title>
+    <link rel="icon" href="/static/img/LIA_Mini.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0b1120;
+            color: #f8fafc;
+            overflow-x: hidden;
+            font-family: 'Inter', 'Noto Sans JP', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #818cf8, #c084fc, #e879f9);
+            -webkit-background-clip: text;
+            background-clip: none;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+    <div id="particles-js"></div>
+
+    <nav class="px-4 py-3 md:p-6 fixed w-full z-50 glass-card border-b-0 transition-all">
+        <div class="container mx-auto flex justify-between items-center">
+
+            <h1 class="text-xl md:text-2xl font-bold tracking-tighter flex items-center gap-3 md:gap-6">
+                <img src="/static/img/Logo_LIA.png" alt="Logo Lia"
+                    class="h-8 md:h-12 w-auto object-contain transform scale-125 md:scale-[1.5] origin-left">
+                <span class="text-gradient tracking-widest font-extrabold text-lg md:text-2xl">LIA</span>
+            </h1>
+
+            <div class="flex items-center">
+                <div class="relative block">
+                    <button id="btn-selector-idioma"
+                        class="ml-2 md:ml-6 text-slate-300 hover:text-indigo-400 transition-colors font-medium flex items-center gap-1 md:gap-2 cursor-pointer py-2 text-sm md:text-base">
+                        <i class="fa-solid fa-globe"></i> <span id="current-lang-text">ES</span> <i
+                            class="fa-solid fa-chevron-down text-xs"></i>
+                    </button>
+
+                    <div id="dropdown-idiomas"
+                        class="absolute right-0 top-full mt-2 w-36 glass-card rounded-xl border border-slate-700/50 overflow-hidden shadow-2xl transition-all duration-300 opacity-0 invisible scale-95 origin-top-right z-50">
+                        <button onclick="cambiarIdioma('es')"
+                            class="w-full text-left px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white transition-colors"><i
+                                class="fa-solid fa-language mr-2"></i>🇪🇸 Español</button>
+                        <button onclick="cambiarIdioma('en')"
+                            class="w-full text-left px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white transition-colors"><i
+                                class="fa-solid fa-language mr-2"></i>🇺🇸 English</button>
+                        <button onclick="cambiarIdioma('ja')"
+                            class="w-full text-left px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white transition-colors"><i
+                                class="fa-solid fa-language mr-2"></i>🇯🇵 日本語</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="min-h-screen pt-28 md:pt-32 pb-20 px-4">
+        <div class="container mx-auto max-w-6xl" data-aos="fade-up">
+
+            <div class="text-center mb-12 md:mb-16">
+                <div
+                    class="inline-block px-4 py-1.5 rounded-full glass-card text-indigo-300 text-xs md:text-sm font-semibold mb-6 animate-pulse">
+                    <i class="fa-solid fa-bolt mr-2"></i> <span data-i18n="hero-tag">Prototipo Funcional 2026</span>
+                </div>
+                <h2 data-i18n="hero-titulo" class="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-4 md:mb-6">Torniquete <span
+                        class="text-gradient">Automatizado</span></h2>
+                <p data-i18n="hero-desc" class="text-slate-300 text-lg md:text-2xl max-w-3xl mx-auto font-light italic px-2">
+                    "Tu credencial es la llave. Seguridad y fluidez en cada acceso."
+                </p>
+            </div>
+
+            <div
+                class="glass-card p-6 md:p-10 rounded-3xl mb-12 border-t-4 border-t-indigo-500 text-center relative overflow-hidden group">
+                <div
+                    class="absolute top-0 right-0 -mt-6 -mr-6 md:-mt-10 md:-mr-10 text-indigo-500/10 text-7xl md:text-9xl group-hover:text-indigo-500/20 transition-colors duration-500">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <h3 data-i18n="obj-titulo" class="text-2xl md:text-3xl font-bold mb-4 text-white relative z-10">Objetivo del
+                    Prototipo</h3>
+                <p data-i18n="obj-desc"
+                    class="text-slate-300 text-base md:text-xl leading-relaxed max-w-4xl mx-auto relative z-10">
+                    Automatizar y asegurar la gestión de entrada validando credenciales estudiantiles en tiempo real. El
+                    sistema consulta las bases de datos institucionales para autorizar o denegar el acceso de forma
+                    completamente autónoma, eliminando la intervención manual y los cuellos de botella.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-16">
+                <div
+                    class="glass-card p-6 md:p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 border border-slate-700/50">
+                    <div
+                        class="w-12 h-12 md:w-14 md:h-14 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl flex items-center justify-center mb-6 text-purple-400 text-xl md:text-2xl border border-purple-500/30">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h4 data-i18n="mision-tit" class="text-xl md:text-2xl font-bold text-white mb-3">Nuestra Misión</h4>
+                    <p data-i18n="mision-desc" class="text-slate-400 text-sm md:text-base leading-relaxed">
+                        Garantizar un control de acceso seguro, rápido y autónomo para la comunidad estudiantil,
+                        optimizando el flujo de entrada a las instalaciones mediante tecnología confiable y de
+                        desarrollo propio.
+                    </p>
+                </div>
+                <div
+                    class="glass-card p-6 md:p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 border border-slate-700/50">
+                    <div
+                        class="w-12 h-12 md:w-14 md:h-14 bg-gradient-to-br from-sky-500/20 to-blue-500/20 rounded-2xl flex items-center justify-center mb-6 text-sky-400 text-xl md:text-2xl border border-sky-500/30">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h4 data-i18n="vision-tit" class="text-xl md:text-2xl font-bold text-white mb-3">Nuestra Visión</h4>
+                    <p data-i18n="vision-desc" class="text-slate-400 text-sm md:text-base leading-relaxed">
+                        Consolidar nuestro sistema como el modelo de validación de identidad referente, demostrando que
+                        la integración de hardware y software a la medida es más eficiente que las soluciones
+                        comerciales genéricas.
+                    </p>
+                </div>
+            </div>
+
+            <h3 data-i18n="ventajas-main-tit" class="text-2xl md:text-3xl font-bold text-center text-white mb-8 md:mb-10">Nuestra Propuesta de Valor</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-16">
+
+                <div
+                    class="glass-card p-5 md:p-6 rounded-2xl text-center border-t-2 border-t-green-400 hover:bg-slate-800/50 transition-colors">
+                    <i class="fa-solid fa-cloud-arrow-up text-3xl md:text-4xl text-green-400 mb-4"></i>
+                    <h4 data-i18n="v1-tit" class="font-bold text-white text-base md:text-lg mb-2">Conexión Nativa</h4>
+                    <p data-i18n="v1-desc" class="text-slate-400 text-xs md:text-sm">Sincronización directa con bases de datos
+                        escolares. Cero bases externas.</p>
+                </div>
+
+                <div
+                    class="glass-card p-5 md:p-6 rounded-2xl text-center border-t-2 border-t-yellow-400 hover:bg-slate-800/50 transition-colors">
+                    <i class="fa-solid fa-bolt text-3xl md:text-4xl text-yellow-400 mb-4"></i>
+                    <h4 data-i18n="v2-tit" class="font-bold text-white text-base md:text-lg mb-2">Máxima Velocidad</h4>
+                    <p data-i18n="v2-desc" class="text-slate-400 text-xs md:text-sm">Validación en fracciones de segundo con
+                        arquitectura optimizada Python + MySQL.</p>
+                </div>
+
+                <div
+                    class="glass-card p-5 md:p-6 rounded-2xl text-center border-t-2 border-t-red-400 hover:bg-slate-800/50 transition-colors">
+                    <i class="fa-solid fa-shield-halved text-3xl md:text-4xl text-red-400 mb-4"></i>
+                    <h4 data-i18n="v3-tit" class="font-bold text-white text-base md:text-lg mb-2">100% Autónomo</h4>
+                    <p data-i18n="v3-desc" class="text-slate-400 text-xs md:text-sm">Sin cuellos de botella ni revisiones manuales;
+                        el hardware decide al instante.</p>
+                </div>
+
+                <div
+                    class="glass-card p-5 md:p-6 rounded-2xl text-center border-t-2 border-t-sky-400 hover:bg-slate-800/50 transition-colors">
+                    <i class="fa-solid fa-desktop text-3xl md:text-4xl text-sky-400 mb-4"></i>
+                    <h4 data-i18n="v4-tit" class="font-bold text-white text-base md:text-lg mb-2">Interfaz en Vivo</h4>
+                    <p data-i18n="v4-desc" class="text-slate-400 text-xs md:text-sm">Panel web HTML/CSS intuitivo que muestra
+                        estatus y fotografía en tiempo real.</p>
+                </div>
+
+            </div>
+
+            <div class="glass-card p-5 md:p-8 rounded-2xl relative mb-16 border border-slate-700/50">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 data-i18n="car-titulo" class="text-xl md:text-2xl font-bold text-white">Evolución del Prototipo</h3>
+                    <div class="flex gap-2">
+                        <button onclick="moverCarrusel(-1)"
+                            class="bg-slate-800 hover:bg-indigo-600 text-white w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-colors shadow-lg cursor-pointer"><i
+                                class="fa-solid fa-chevron-left text-sm"></i></button>
+                        <button onclick="moverCarrusel(1)"
+                            class="bg-slate-800 hover:bg-indigo-600 text-white w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-colors shadow-lg cursor-pointer"><i
+                                class="fa-solid fa-chevron-right text-sm"></i></button>
+                    </div>
+                </div>
+
+                <div id="carrusel-galeria"
+                    class="flex overflow-x-auto gap-4 md:gap-6 pb-4 snap-x snap-mandatory hide-scrollbar scroll-smooth">
+                    
+                    <div
+                        class="snap-center shrink-0 w-[85%] md:w-[60%] lg:w-[45%] aspect-video bg-slate-800 rounded-xl overflow-hidden relative group">
+                        <img src="/static/img/Estado i1.jpg" alt="Evolución" class="object-cover w-full h-full">
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85%] md:w-[60%] lg:w-[45%] aspect-video bg-slate-800 rounded-xl overflow-hidden relative group">
+                        <img src="/static/img/Estado i2.jpg" alt="Evolución" class="object-cover w-full h-full">
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85%] md:w-[60%] lg:w-[45%] aspect-video bg-slate-800 rounded-xl overflow-hidden relative group">
+                        <img src="/static/img/Estado i3.jpg" alt="Evolución" class="object-cover w-full h-full">
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85%] md:w-[60%] lg:w-[45%] aspect-video bg-slate-800 rounded-xl overflow-hidden relative group">
+                        <img src="/static/img/Compa1.jpg" alt="Evolución" class="object-cover w-full h-full">
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85%] md:w-[60%] lg:w-[45%] aspect-video bg-slate-800 rounded-xl overflow-hidden relative group">
+                        <img src="/static/img/Compa2.jpg" alt="Evolución" class="object-cover w-full h-full">
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85%] md:w-[60%] lg:w-[45%] aspect-video bg-slate-800 rounded-xl overflow-hidden relative group">
+                        <img src="/static/img/compa3.jpg" alt="Evolución" class="object-cover w-full h-full">
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85%] md:w-[60%] lg:w-[45%] aspect-video bg-slate-800 rounded-xl overflow-hidden relative group">
+                        <img src="/static/img/compa4.jpg" alt="Evolución" class="object-cover w-full h-full">
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85%] md:w-[60%] lg:w-[45%] aspect-video bg-slate-800 rounded-xl overflow-hidden relative group">
+                        <img src="/static/img/compa5.jpg" alt="Evolución" class="object-cover w-full h-full">
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85%] md:w-[60%] lg:w-[45%] aspect-video bg-slate-800 rounded-xl overflow-hidden relative group">
+                        <img src="/static/img/Estado i4.jpg" alt="Evolución" class="object-cover w-full h-full">
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85%] md:w-[60%] lg:w-[45%] aspect-video bg-slate-800 rounded-xl overflow-hidden relative group">
+                        <img src="/static/img/estadoi3.jpg" alt="Evolución" class="object-cover w-full h-full">
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85%] md:w-[60%] lg:w-[45%] aspect-video bg-slate-800 rounded-xl overflow-hidden relative group">
+                        <img src="/static/img/pruebas Torni.jpg" alt="Evolución" class="object-cover w-full h-full">
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85%] md:w-[60%] lg:w-[45%] aspect-video bg-slate-800 rounded-xl overflow-hidden relative group">
+                        <img src="/static/img/LIA 1 gen.jpg" alt="Evolución" class="object-cover w-full h-full">
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="text-center mb-10" data-aos="fade-up">
+                <h3 data-i18n="cta-titulo" class="text-2xl md:text-3xl font-bold mb-4 text-white">¿Dudas de su velocidad? ¡Pruébalo
+                    tú mismo!</h3>
+                <p data-i18n="cta-desc" class="text-slate-400 text-base md:text-lg mb-8">Acerca tu credencial en nuestro stand o
+                    explora nuestra documentación técnica.</p>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 md:gap-6 px-4">
+                    <button onclick="abrirModalVideo()"
+                        class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 md:py-4 px-6 md:px-8 rounded-full shadow-lg shadow-indigo-500/30 transition-all transform hover:scale-105 flex items-center justify-center gap-3 w-full sm:w-auto">
+                        <i class="fa-solid fa-circle-play text-xl md:text-2xl"></i> <span data-i18n="btn-video">Ver
+                            Demostración</span>
+                    </button>
+                    <a href="https://github.com/Amsf0803/Torniquete" target="_blank"
+                        class="glass-card hover:bg-slate-800 text-white font-bold py-3 md:py-4 px-6 md:px-8 rounded-full transition-all flex items-center justify-center gap-3 border border-slate-600 w-full sm:w-auto">
+                        <i class="fa-brands fa-github text-xl md:text-2xl"></i> <span data-i18n="btn-git">Código Fuente</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="video-modal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center opacity-0 transition-opacity duration-300 p-4">
+        <div class="absolute inset-0 bg-slate-900/90 backdrop-blur-md cursor-pointer" onclick="cerrarModalVideo()">
+        </div>
+        <div class="relative w-full max-w-4xl glass-card rounded-2xl overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 mt-10 md:mt-0"
+            id="modal-content">
+            <button onclick="cerrarModalVideo()"
+                class="absolute -top-3 -right-3 md:top-4 md:right-4 z-10 w-8 h-8 md:w-10 md:h-10 bg-rose-600 text-white rounded-full flex items-center justify-center transition-colors shadow-lg cursor-pointer border border-white/20"><i
+                    class="fa-solid fa-xmark text-lg"></i></button>
+            <div class="aspect-video w-full bg-black flex items-center justify-center relative rounded-2xl overflow-hidden">
+                <video id="demo-video" controls class="w-full h-full object-contain">
+                    <source src="/static/video/Prueba de entrada.webm" type="video/webm">
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, duration: 800 });
+        particlesJS("particles-js", { "particles": { "number": { "value": 30 }, "color": { "value": "#818cf8" }, "opacity": { "value": 0.3 }, "size": { "value": 3 }, "line_linked": { "enable": true, "distance": 150, "color": "#c084fc", "opacity": 0.2 }, "move": { "enable": true, "speed": 1 } }, "interactivity": { "events": { "onhover": { "enable": true, "mode": "grab" } } } });
+
+        const modalVideo = document.getElementById('video-modal');
+        const modalContentVideo = document.getElementById('modal-content');
+        const videoElement = document.getElementById('demo-video');
+        function abrirModalVideo() { modalVideo.classList.remove('hidden'); modalVideo.classList.add('flex'); setTimeout(() => { modalVideo.classList.remove('opacity-0'); modalContentVideo.classList.remove('scale-95'); modalContentVideo.classList.add('scale-100'); }, 10); }
+        function cerrarModalVideo() { videoElement.pause(); modalVideo.classList.add('opacity-0'); modalContentVideo.classList.remove('scale-100'); modalContentVideo.classList.add('scale-95'); setTimeout(() => { modalVideo.classList.add('hidden'); modalVideo.classList.remove('flex'); }, 300); }
+
+        const carrusel = document.getElementById('carrusel-galeria');
+        function moverCarrusel(direccion) {
+            if (!carrusel) return;
+            const tarjeta = carrusel.querySelector('.snap-center');
+            if (!tarjeta) return;
+            const cantidadScroll = tarjeta.clientWidth + 16;
+            if (direccion === 1 && Math.ceil(carrusel.scrollLeft + carrusel.clientWidth) >= carrusel.scrollWidth) {
+                carrusel.scrollTo({ left: 0, behavior: 'smooth' });
+            } else if (direccion === -1 && carrusel.scrollLeft <= 0) {
+                carrusel.scrollTo({ left: carrusel.scrollWidth, behavior: 'smooth' });
+            } else { carrusel.scrollBy({ left: cantidadScroll * direccion, behavior: 'smooth' }); }
+        }
+
+        const traducciones = {
+            'es': {
+                'hero-tag': 'Prototipo Funcional 2026',
+                'hero-titulo': 'Torniquete <span class="text-gradient">Automatizado</span>',
+                'hero-desc': '"Tu credencial es la llave. Seguridad y fluidez en cada acceso."',
+                'obj-titulo': 'Objetivo del Prototipo',
+                'obj-desc': 'Automatizar y asegurar la gestión de entrada validando credenciales estudiantiles en tiempo real. El sistema consulta las bases de datos institucionales para autorizar o denegar el acceso de forma completamente autónoma, eliminando la intervención manual y los cuellos de botella.',
+                'mision-tit': 'Nuestra Misión',
+                'mision-desc': 'Garantizar un control de acceso seguro, rápido y autónomo para la comunidad estudiantil, optimizando el flujo de entrada a las instalaciones mediante tecnología confiable y de desarrollo propio.',
+                'vision-tit': 'Nuestra Visión',
+                'vision-desc': 'Consolidar nuestro sistema como el modelo de validación de identidad referente, demostrando que la integración de hardware y software a la medida es más eficiente que las soluciones comerciales genéricas.',
+                'ventajas-main-tit': 'Nuestra Propuesta de Valor',
+                'v1-tit': 'Conexión Nativa', 'v1-desc': 'Sincronización directa con bases de datos. Cero bases externas.',
+                'v2-tit': 'Máxima Velocidad', 'v2-desc': 'Validación en fracciones de segundo con arquitectura optimizada Python + MySQL.',
+                'v3-tit': '100% Autónomo', 'v3-desc': 'Sin cuellos de botella ni revisiones manuales; el hardware decide al instante.',
+                'v4-tit': 'Interfaz en Vivo', 'v4-desc': 'Panel web HTML/CSS intuitivo que muestra estatus y fotografía en tiempo real.',
+                'car-titulo': 'Evolución del Prototipo',
+                'cta-titulo': '¿Dudas de su velocidad? ¡Pruébalo tú mismo!',
+                'cta-desc': 'Acerca tu credencial en nuestro stand o explora nuestra documentación técnica.',
+                'btn-video': 'Ver Demostración',
+                'btn-git': 'Código Fuente'
+            },
+            'en': {
+                'hero-tag': 'Functional Prototype 2026',
+                'hero-titulo': 'Automated <span class="text-gradient">Turnstile</span>',
+                'hero-desc': '"Your ID is the key. Security and fluidity in every access."',
+                'obj-titulo': 'Prototype Objective',
+                'obj-desc': 'To automate and secure entry management by validating student credentials in real-time. The system queries institutional databases to grant or deny access autonomously, eliminating manual intervention and bottlenecks.',
+                'mision-tit': 'Our Mission',
+                'mision-desc': 'To guarantee safe, fast, and autonomous access control for the student community, optimizing the entry flow to facilities using reliable, custom-developed technology.',
+                'vision-tit': 'Our Vision',
+                'vision-desc': 'To establish our system as the benchmark identity validation model, proving that custom hardware and software integration is more efficient than generic commercial solutions.',
+                'ventajas-main-tit': 'Our Value Proposition',
+                'v1-tit': 'Native Connection', 'v1-desc': 'Direct synchronization with databases. Zero external databases.',
+                'v2-tit': 'Maximum Speed', 'v2-desc': 'Fraction-of-a-second validation with an optimized Python + MySQL architecture.',
+                'v3-tit': '100% Autonomous', 'v3-desc': 'No bottlenecks or manual checks; the hardware decides instantly.',
+                'v4-tit': 'Live Interface', 'v4-desc': 'Intuitive HTML/CSS web dashboard showing real-time status and photos.',
+                'car-titulo': 'Prototype Evolution',
+                'cta-titulo': 'Doubt its speed? Try it yourself!',
+                'cta-desc': 'Scan your ID at our booth or explore our technical documentation.',
+                'btn-video': 'Watch Demo',
+                'btn-git': 'Source Code'
+            },
+            'ja': {
+                'hero-tag': '機能プロトタイプ 2026',
+                'hero-titulo': '自動 <span class="text-gradient">ターンスタイル</span>',
+                'hero-desc': '「あなたのIDが鍵です。すべてのアク​​セスにおける安全性とスムーズさ。」',
+                'obj-titulo': 'プロトタイプの目的',
+                'obj-desc': '学生の身分証明書をリアルタイムで検証することにより、入場管理を自動化し、安全を確保します。システムは自律的にデータベースを照会してアクセスを許可または拒否し、手動による介入を排除します。',
+                'mision-tit': '私たちの使命',
+                'mision-desc': '学生コミュニティのための安全で迅速かつ自律的なアクセス制御を保証し、独自に開発された信頼性の高いテクノロジーを使用して施設への入場フローを最適化します。',
+                'vision-tit': '私たちのビジョン',
+                'vision-desc': '私たちのシステムをID検証のベンチマークモデルとして確立し、カスタムのハードウェアとソフトウェアの統合が一般的な商用ソリューションよりも効率的であることを証明します。',
+                'ventajas-main-tit': '私たちの価値提案',
+                'v1-tit': 'ネイティブ接続', 'v1-desc': 'データベースとの直接同期。外部データベースはゼロ。',
+                'v2-tit': '最高速度', 'v2-desc': '最適化された Python + MySQL アーキテクチャによる数分の1秒の検証。',
+                'v3-tit': '100% 自律的', 'v3-desc': '手動チェックは不要。ハードウェアが瞬時に判断します。',
+                'v4-tit': 'ライブインターフェース', 'v4-desc': 'リアルタイムのステータスと写真を表示する直感的な HTML/CSS Web ダッシュボード。',
+                'car-titulo': 'プロトタイプの進化',
+                'cta-titulo': 'その速度を疑いますか？ぜひお試しください！',
+                'cta-desc': 'ブースでIDをスキャンするか、技術ドキュメントをご覧ください。',
+                'btn-video': 'デモを見る',
+                'btn-git': 'ソースコード'
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnSelectorIdioma = document.getElementById('btn-selector-idioma');
+            const dropdownIdiomas = document.getElementById('dropdown-idiomas');
+            if (btnSelectorIdioma && dropdownIdiomas) {
+                btnSelectorIdioma.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    dropdownIdiomas.classList.toggle('opacity-0');
+                    dropdownIdiomas.classList.toggle('invisible');
+                    dropdownIdiomas.classList.toggle('scale-95');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!dropdownIdiomas.contains(e.target) && !btnSelectorIdioma.contains(e.target)) {
+                        dropdownIdiomas.classList.add('opacity-0', 'invisible', 'scale-95');
+                    }
+                });
+            }
+            cambiarIdioma(localStorage.getItem('lia-idioma') || 'es');
+        });
+
+        function cambiarIdioma(idioma) {
+            document.documentElement.lang = idioma;
+            const elementos = document.querySelectorAll('[data-i18n]');
+            elementos.forEach(el => {
+                const clave = el.getAttribute('data-i18n');
+                if (traducciones[idioma] && traducciones[idioma][clave]) el.innerHTML = traducciones[idioma][clave];
+            });
+            const langLabel = document.getElementById('current-lang-text');
+            if (langLabel) langLabel.textContent = idioma.toUpperCase();
+            localStorage.setItem('lia-idioma', idioma);
+            const dropdown = document.getElementById('dropdown-idiomas');
+            if (dropdown) dropdown.classList.add('opacity-0', 'invisible', 'scale-95');
+        }
+    </script>
+</body>
+
+</html>
